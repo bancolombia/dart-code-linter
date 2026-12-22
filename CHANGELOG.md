@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.5.0](https://github.com/bancolombia/dart-code-linter/compare/v4.4.5...v4.5.0) (2026-12-22)
+
+
+### Features
+
+* **check-unused-code:** add usage-only paths ([#289](https://github.com/bancolombia/dart-code-linter/issues/289)) ([8f6b193](https://github.com/bancolombia/dart-code-linter/commit/8f6b19341e3be14136a3b8f3fb578bdfe80e8000))
+* **cli:** discover Pub workspace package targets ([#288](https://github.com/bancolombia/dart-code-linter/issues/288)) ([31e8ad9](https://github.com/bancolombia/dart-code-linter/commit/31e8ad9febdb9473e6106b8cf83ce904bc9b9589))
+
 ## 4.4.5
 - Fix a list under `include:` in `analysis_options.yaml` being ignored, as in `include: [package:lints/recommended.yaml, dcl.yaml]`. DCL followed `include:` only when it named a single file, so it read none of the listed files: a project whose `dart_code_linter` configuration came from one of them ran no rules, reported nothing and exited 0. The analysis server plugin still ran the rules its `diagnostics:` enable, but without their options from those files. The listed files are now merged as the analyzer merges them, a later one overriding an earlier one and the including file overriding them all, in `analyze`, `fix`, `check-unused-code`, `check-unnecessary-nullable`, `check-unused-l10n` and both IDE plugins. As in the analyzer, a file reached again, through a second include or an include cycle, is read only once: before, a value it set could override one an earlier include had already changed, and a cycle, even through single-file includes, overflowed the stack and stopped the run with exit code 255.
 
@@ -190,5 +198,3 @@
 
 ## 1.0.0
 - Fork: [Dart code metrics 5.7.3](https://github.com/dart-code-checker/dart-code-metrics)
-
-
