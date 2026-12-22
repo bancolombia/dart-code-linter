@@ -1,1 +1,1 @@
-const packageVersion = '4.4.5'; // x-release-please-version
+const packageVersion = '4.5.0'; // x-release-please-version
