@@ -7,7 +7,10 @@
     ".": {
       "extra-files": [
         "lib/src/version.dart",
-        "tools/analyzer_plugin/pubspec.yaml"
+        {
+          "type": "generic",
+          "path": "tools/analyzer_plugin/pubspec.yaml"
+        }
       ]
     }
   }
