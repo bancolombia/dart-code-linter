@@ -34,6 +34,7 @@ class CheckUnusedL10nCommand extends BaseCommand {
     _logger
       ..isSilent = isNoCongratulate
       ..isVerbose = isVerbose
+      ..useStderr = isOutputParsed
       ..progress.start('Checking unused localization');
 
     final rootFolder = argResults[FlagNames.rootFolder] as String;

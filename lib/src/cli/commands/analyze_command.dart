@@ -41,6 +41,7 @@ class AnalyzeCommand extends BaseCommand {
     _logger
       ..isSilent = isNoCongratulate
       ..isVerbose = isVerbose
+      ..useStderr = isOutputParsed
       ..progress.start('Analyzing');
 
     final parsedArgs = ParsedArguments.fromArgs(argResults);
@@ -185,7 +186,7 @@ class AnalyzeCommand extends BaseCommand {
         valueHelp: '${metric.documentation.recommendedThreshold}',
         callback: (i) {
           if (i != null && int.tryParse(i) == null) {
-            print(
+            _logger.warn(
               "'$i' invalid value for argument ${metric.documentation.name}",
             );
           }

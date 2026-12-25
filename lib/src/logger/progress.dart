@@ -35,6 +35,14 @@ class Progress {
     _showProgress = value;
   }
 
+  bool _useStderr = false;
+  // ignore: avoid_setters_without_getters
+  set useStderr(bool value) {
+    _useStderr = value;
+  }
+
+  IOSink get _output => _useStderr ? stderr : stdout;
+
   Progress(this.okPen, this.warningPen, this.errorPen);
 
   void start(String message) {
@@ -81,13 +89,13 @@ class Progress {
 
   void _write(Object? object) {
     if (_showProgress) {
-      stdout.write(object);
+      _output.write(object);
     }
   }
 
   void _writeLn(Object? object) {
     if (_showProgress) {
-      stdout.writeln(object);
+      _output.writeln(object);
     }
   }
 

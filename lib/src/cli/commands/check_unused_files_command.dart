@@ -34,6 +34,7 @@ class CheckUnusedFilesCommand extends BaseCommand {
     _logger
       ..isSilent = isNoCongratulate
       ..isVerbose = isVerbose
+      ..useStderr = isOutputParsed
       ..progress.start('Checking unused files');
 
     final rootFolder = argResults[FlagNames.rootFolder] as String;

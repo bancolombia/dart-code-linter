@@ -56,6 +56,7 @@ class CheckUnusedCodeCommand extends BaseCommand {
     _logger
       ..isSilent = isNoCongratulate
       ..isVerbose = isVerbose
+      ..useStderr = isOutputParsed
       ..progress.start('Checking unused code');
 
     final rootFolder = argResults[FlagNames.rootFolder] as String;
