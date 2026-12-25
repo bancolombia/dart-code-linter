@@ -221,9 +221,27 @@ It will produce a result in one of the format:
 - Console
 - GitHub
 - Codeclimate
+- GitLab
+- Checkstyle
 - HTML
 - JSON
 
+With the `codeclimate`, `gitlab`, `checkstyle` and `json` reporters, stdout only has the report. Progress and other messages go to stderr.
+
+To see the findings in [GitLab Code Quality](https://docs.gitlab.com/ci/testing/code_quality/), save the output of the `gitlab` reporter and declare it as a report artifact:
+
+```yaml
+code_quality:
+  image: dart:stable
+  script:
+    - dart pub get
+    - dart run dart_code_linter:metrics analyze lib --reporter=gitlab > gl-code-quality-report.json
+  artifacts:
+    reports:
+      codequality: gl-code-quality-report.json
+```
+
+`--json-path` always writes the format of the `json` reporter, which GitLab can't read.
 
 
 #### Check unnecessary nullable parameters

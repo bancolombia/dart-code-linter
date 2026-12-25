@@ -12,6 +12,14 @@ import '../models/flag_names.dart';
 import '../utils/detect_sdk_path.dart';
 import '../utils/workspace_paths.dart';
 
+/// Reporters that write a document for another tool to parse.
+const _parsedReporters = {
+  FlagNames.checkstyleReporter,
+  FlagNames.codeClimateReporter,
+  FlagNames.gitlabCodeClimateReporter,
+  FlagNames.jsonReporter,
+};
+
 abstract class BaseCommand extends Command<void> {
   @override
   ArgResults get argResults {
@@ -26,6 +34,10 @@ abstract class BaseCommand extends Command<void> {
   bool get isNoCongratulate => argResults[FlagNames.noCongratulate] as bool;
 
   bool get isVerbose => argResults[FlagNames.verbose] as bool;
+
+  /// Whether another tool parses the output, so it can only carry the report.
+  bool get isOutputParsed =>
+      _parsedReporters.contains(argResults[FlagNames.reporter]);
 
   List<String> get targetDirectories {
     final explicitDirectories = argResults.rest;

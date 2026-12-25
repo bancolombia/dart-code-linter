@@ -26,10 +26,6 @@ class LintCodeClimateReporter
     Iterable<LintFileReport> records, {
     LintReportParams? additionalParams,
   }) async {
-    if (records.isEmpty) {
-      return;
-    }
-
     final codeClimateRecords =
         records.map(_lintFileReportToCodeClimate).expand((r) => r);
 

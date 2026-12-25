@@ -28,16 +28,29 @@ class Logger {
     progress.updateShowProgress = !(_isSilent || _isVerbose);
   }
 
+  bool _useStderr = false;
+
+  /// If true, messages and progress go to stderr, so that the output only
+  /// carries the report.
+  bool get useStderr => _useStderr;
+  set useStderr(bool value) {
+    _useStderr = value;
+
+    progress.useStderr = value;
+  }
+
   final _queue = <String>[];
 
   final IOSink _output;
 
+  IOSink get _target => _useStderr ? stderr : _output;
+
   Logger(this._output);
 
-  void write(String message) => _output.write(message);
+  void write(String message) => _target.write(message);
 
   void info(String message) {
-    _output.writeln(message);
+    _target.writeln(message);
   }
 
   void infoVerbose(String message) {
@@ -59,7 +72,7 @@ class Logger {
       const encoder = JsonEncoder.withIndent('  ');
       final prettyprint = encoder.convert(config);
 
-      _output
+      _target
         ..writeln('\n')
         ..writeln(okPen('⚙️ Merged config:'))
         ..writeln(prettyprint)
@@ -73,7 +86,7 @@ class Logger {
     String changelogLink,
   ) {
     if (!_isSilent) {
-      _output
+      _target
         ..writeln()
         ..writeln(
           '🆕 Update available! ${warningPen('$version -> $newVersion')}',
@@ -83,7 +96,7 @@ class Logger {
   }
 
   void success(String message) {
-    _output.writeln(okPen(message));
+    _target.writeln(okPen(message));
   }
 
   void delayed(String message) => _queue.add(message);

@@ -35,6 +35,7 @@ class CheckUnnecessaryNullableCommand extends BaseCommand {
     _logger
       ..isSilent = isNoCongratulate
       ..isVerbose = isVerbose
+      ..useStderr = isOutputParsed
       ..progress.start('Checking unnecessary nullable parameters');
 
     final rootFolder = argResults[FlagNames.rootFolder] as String;

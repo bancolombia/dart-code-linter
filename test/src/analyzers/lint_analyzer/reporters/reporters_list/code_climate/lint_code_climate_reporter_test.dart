@@ -30,7 +30,7 @@ void main() {
       await gitlabReporter.report([]);
 
       verifyNever(() => output.writeln(any()));
-      verifyNever(() => gitlabOutput.writeln(any()));
+      verify(() => gitlabOutput.writeln('[]')).called(1);
     });
 
     test('complex report', () async {

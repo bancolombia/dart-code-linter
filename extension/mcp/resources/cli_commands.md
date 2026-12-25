@@ -28,7 +28,7 @@ dart run dart_code_linter:metrics analyze lib
 
 | Flag | Description |
 |------|-------------|
-| `--reporter=<value>` | Output format: `console` (default), `github`, `codeclimate`, `html`, `json` |
+| `--reporter=<value>` | Output format: `console` (default), `github`, `codeclimate`, `gitlab`, `checkstyle`, `html`, `json` |
 | `--output-directory=<path>` | Directory for HTML report output |
 | `--root-folder=<path>` | Root folder of the project |
 | `--exclude=<glob>` | One glob of files to exclude, see [Excluding Files](#excluding-files) |
@@ -43,8 +43,12 @@ dart run dart_code_linter:metrics analyze lib
 - **Console**: Human-readable output to terminal
 - **GitHub**: GitHub Actions compatible annotations
 - **Codeclimate**: Code Climate compatible JSON
+- **GitLab**: GitLab Code Quality report
+- **Checkstyle**: Checkstyle compatible XML
 - **HTML**: Interactive HTML report
 - **JSON**: Machine-readable JSON output
+
+With the `codeclimate`, `gitlab`, `checkstyle` and `json` reporters of any command, stdout only has the report. Progress and other messages go to stderr.
 
 **Examples:**
 
@@ -60,6 +64,9 @@ dart run dart_code_linter:metrics analyze --set-exit-on-violation-level=warning 
 
 # GitHub Actions integration
 dart run dart_code_linter:metrics analyze --reporter=github lib
+
+# GitLab Code Quality report
+dart run dart_code_linter:metrics analyze --reporter=gitlab lib > gl-code-quality-report.json
 ```
 
 ### check-unused-files
